@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+
+# Build
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Outputs
+reports/*.csv
+reports/*.md
+!reports/.gitkeep
+
+# Data files (large / sensitive)
+*.csv
+ic50_results.csv
+250k_rndm_zinc_drugs_clean_3.csv
+data/raw/
+
+# ChEMBL cache
+reports/.chembl_cache/
+reports/.chembl_analogue_cache/
+
+# HTML reports (generated)
+reports/*.html
+
+# uv
+.python-version

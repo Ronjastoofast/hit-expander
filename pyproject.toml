@@ -1,0 +1,44 @@
+[project]
+name = "ecbd-hit-expander"
+version = "0.1.0"
+description = "Take an ECBD-style luciferase screen, pick top hits, and find purchasable analogues by Morgan/Tanimoto similarity."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1",
+    "pandas>=2.0",
+    "rdkit>=2024.3.1",
+    "chembl-webresource-client>=0.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+ecbd-hit-expander = "ecbd_hit_expander.pipeline:main"
+ecbd-hit-expander-ic50 = "ecbd_hit_expander.pipeline:main_ic50"
+ecbd-hit-expander-html-report = "ecbd_hit_expander.report_html:main"
+ecbd-hit-expander-chembl = "ecbd_hit_expander.chembl_enrich:main"
+ecbd-hit-expander-chembl-html = "ecbd_hit_expander.report_chembl_html:main"
+ecbd-hit-expander-eos-match = "ecbd_hit_expander.eos_match:main"
+ecbd-hit-expander-analogue-chembl = "ecbd_hit_expander.chembl_analogue_enrich:main"
+ecbd-hit-expander-eos-analogues = "ecbd_hit_expander.eos_analogues:main"
+ecbd-hit-expander-eos-analogues-html = "ecbd_hit_expander.report_eos_analogues_html:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ecbd_hit_expander"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
